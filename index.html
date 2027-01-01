@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -143,26 +143,6 @@ header {
     font-size: 22px;
     font-weight: bold;
     color: #555;
-}
-
-.value-label {
-    color: #999;
-    font-size: 12px;
-    margin-right: 5px;
-}
-
-.cash-value {
-    margin-top: 9px;
-    font-size: 15px;
-    font-weight: bold;
-    color: #777;
-    overflow-wrap: anywhere;
-}
-
-.cash-label {
-    color: #aaa;
-    font-size: 12px;
-    margin-right: 4px;
 }
 
 /* MODALS */
@@ -344,10 +324,6 @@ header {
         font-size: 19px;
     }
 
-    .cash-value {
-        font-size: 13px;
-    }
-
     .code-window {
         padding: 18px;
     }
@@ -445,94 +421,89 @@ header {
 
 /* =========================
    ITEM LIST
-   cashValue.kr = KRW
-   cashValue.us = USD
 ========================= */
 
 const items = [
 
+    
+    {
+        name: "Golden Future Large Clockguy",
+        rarity: "Ultimate",
+        value: "1200k(1m) - 1800k (1.8m)"
+    },
     {
         name: "Upgraded Titan Clock Guy",
         rarity: "Ultimate",
-        value: "400k",
-        cashValue: { kr: "130,000", us: "100" }
+        value: "400k"
     },
 
     {
         name: "Upgraded Titan Drill Guy",
         rarity: "Ultimate",
-        value: "85k",
-        cashValue: { kr: "30,000", us: "21" }
+        value: "85k"
     },
 
     {
         name: "Upgraded Titan Cinemaguy",
         rarity: "Godly",
-        value: "55k",
-        cashValue: { kr: "18,000", us: "12.5" }
+        value: "55k"
     },
 
     {
         name: "Titan Presentguy",
         rarity: "Godly",
-        value: "20k",
-        cashValue: { kr: "7,000", us: "5.5" }
+        value: "20k"
     },
 
     {
         name: "Chief Clockguy",
         rarity: "Mythic",
-        value: "22k",
-        cashValue: { kr: "7,500", us: "6" }
+        value: "22k"
     },
 
     {
         name: "Knife Titan Speakerguy",
         rarity: "Mythic",
-        value: "100k",
-        cashValue: { kr: "32,500", us: "22.5" }
+        value: "100k"
     },
 
     {
         name: "Titan Cinemaguy",
         rarity: "Mythic",
-        value: "7k",
-        cashValue: { kr: "2,500", us: "1.8" }
+        value: "7k"
     },
 
     {
         name: "Upgraded Titan Cameraguy",
         rarity: "Mythic",
-        value: "7.5k",
-        cashValue: { kr: "3,000", us: "2" }
+        value: "7.5k"
     },
+
     {
         name: "Upgraded Titan Speakerguy",
         rarity: "Mythic",
-        value: "7k",
-        cashValue: { kr: "2,500", us: "1.8" }
+        value: "7k"
     },
+
     {
         name: "Glitch Cameraguy",
         rarity: "Mythic",
-        value: "7.5k",
-        cashValue: { kr: "3,000", us: "2" }
+        value: "7.5k"
     },
+
     {
         name: "Clover Titan Cameray",
         rarity: "Mythic",
-        value: "8k",
-        cashValue: { kr: "3,500", us: "2.3" }
+        value: "8k"
     },
 
     {
         name: "Engineer Cameraguy",
         rarity: "Exclusive (Limited)",
-        value: "25k",
-        cashValue: { kr: "10,000", us: "7" }
-    },
+        value: "25k"
+    }
 
-    ]
+];
 
 
 /* =========================
@@ -615,23 +586,8 @@ function displayItems(list) {
             document.createTextNode(" " + item.value)
         );
 
-        const cash = document.createElement("div");
-        cash.className = "cash-value";
-
-        const cashLabel = document.createElement("span");
-        cashLabel.className = "cash-label";
-        cashLabel.textContent = "Cash Value:";
-
-        const cashAmount = item.cashValue?.us
-            ? "~$" + item.cashValue.us
-            : "Not set";
-
-        cash.append(
-            cashLabel,
-            document.createTextNode(" " + cashAmount)
-        );
-
-        card.append(name, rarity, value, cash);
+        // Cash Value removed
+        card.append(name, rarity, value);
         container.appendChild(card);
     });
 }
@@ -874,4 +830,3 @@ displaySigns();
 
 </body>
 </html>
-```
