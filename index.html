@@ -1,1 +1,877 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Value List</title>
 
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f4f4;
+    color: #222;
+}
+
+header {
+    min-height: 70px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 35px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: #888;
+}
+
+.header-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.language-btn {
+    background: #f5f5f5;
+    border: 1px solid #ddd;
+    color: #333;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.language-btn:hover {
+    background: #e8e8e8;
+    border-color: #aaa;
+}
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    margin: 30px auto;
+}
+
+.search {
+    width: 90%;
+    max-width: 600px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 15px 18px;
+    color: #222;
+    outline: none;
+    font-size: 16px;
+}
+
+.search:focus {
+    border-color: #888;
+}
+
+.title {
+    width: 90%;
+    max-width: 1100px;
+    margin: 20px auto;
+}
+
+.title h1 {
+    font-size: 30px;
+}
+
+.title p {
+    color: #888;
+    margin-top: 7px;
+}
+
+.items {
+    width: 90%;
+    max-width: 1100px;
+    margin: 25px auto 60px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 20px;
+    transition: 0.2s;
+    cursor: pointer;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #aaa;
+    background: #fafafa;
+}
+
+.item-name {
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.rarity {
+    color: #888;
+    font-size: 13px;
+}
+
+.value {
+    margin-top: 18px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #555;
+}
+
+.value-label {
+    color: #999;
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+.cash-value {
+    margin-top: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #777;
+    overflow-wrap: anywhere;
+}
+
+.cash-label {
+    color: #aaa;
+    font-size: 12px;
+    margin-right: 4px;
+}
+
+/* MODALS */
+
+.code-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.55);
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.code-window {
+    width: 100%;
+    max-width: 500px;
+    max-height: 85vh;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+    animation: popIn 0.2s ease;
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.code-header h2 {
+    font-size: 24px;
+}
+
+.close-btn {
+    background: #eee;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.close-btn:hover {
+    background: #ddd;
+}
+
+.code-subtitle {
+    color: #888;
+    margin: 10px 0 20px;
+    font-size: 14px;
+}
+
+.code-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #f7f7f7;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 12px;
+}
+
+.code-item h3 {
+    font-size: 16px;
+    color: #333;
+    overflow-wrap: anywhere;
+}
+
+.code-item p {
+    font-size: 13px;
+    color: #888;
+    margin-top: 5px;
+}
+
+.copy-btn {
+    background: #555;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-weight: bold;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: 0.2s;
+}
+
+.copy-btn:hover {
+    background: #333;
+}
+
+.copy-btn.copied {
+    background: #198754;
+}
+
+.no-codes {
+    color: #888;
+    text-align: center;
+    padding: 25px 0;
+}
+
+.sign-multiplier {
+    color: #555;
+    font-size: 21px;
+    font-weight: bold;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.sign-badge {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: #eee;
+    border: 1px solid #ddd;
+    color: #666;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 12px 14px;
+        flex-wrap: wrap;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .header-buttons {
+        gap: 6px;
+    }
+
+    .language-btn {
+        padding: 9px 10px;
+        font-size: 12px;
+    }
+
+    .title h1 {
+        font-size: 25px;
+    }
+
+    .items {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .card {
+        padding: 14px;
+        min-width: 0;
+    }
+
+    .item-name {
+        font-size: 16px;
+    }
+
+    .value {
+        font-size: 19px;
+    }
+
+    .cash-value {
+        font-size: 13px;
+    }
+
+    .code-window {
+        padding: 18px;
+    }
+
+    .code-header h2 {
+        font-size: 21px;
+    }
+
+    .code-item {
+        padding: 12px;
+    }
+
+    .copy-btn {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        VALUE<span>LIST</span>
+    </div>
+
+    <div class="header-buttons">
+        <button class="language-btn" onclick="toggleCodeList()">
+            CODE LIST
+        </button>
+
+        <button class="language-btn" onclick="toggleSignList()">
+            SIGN LIST
+        </button>
+    </div>
+</header>
+
+<div class="search-box">
+    <input
+        type="text"
+        class="search"
+        id="search"
+        placeholder="Search..."
+        oninput="searchItems()"
+    >
+</div>
+
+<div class="title">
+    <h1>📊 Value List</h1>
+    <p>Find the Value</p>
+</div>
+
+<div class="items" id="items"></div>
+
+<!-- CODE LIST -->
+<div class="code-modal" id="codeModal">
+    <div class="code-window">
+
+        <div class="code-header">
+            <h2>🎁 CODE LIST</h2>
+
+            <button class="close-btn"
+                onclick="toggleCodeList(false)">✕</button>
+        </div>
+
+        <p class="code-subtitle">
+            Redeem codes for rewards!
+        </p>
+
+        <div id="codeItems"></div>
+    </div>
+</div>
+
+<!-- SIGN LIST -->
+<div class="code-modal" id="signModal">
+    <div class="code-window">
+
+        <div class="code-header">
+            <h2>✍️ SIGN LIST</h2>
+
+            <button class="close-btn"
+                onclick="toggleSignList(false)">✕</button>
+        </div>
+
+        <p class="code-subtitle">
+            Check signed units and their multipliers!
+        </p>
+
+        <div id="signItems"></div>
+    </div>
+</div>
+
+<script>
+
+/* =========================
+   ITEM LIST
+   cashValue.kr = KRW
+   cashValue.us = USD
+========================= */
+
+const items = [
+
+    {
+        name: "Upgraded Titan Clock Guy",
+        rarity: "Ultimate",
+        value: "400k",
+        cashValue: { kr: "130,000", us: "100" }
+    },
+
+    {
+        name: "Upgraded Titan Drill Guy",
+        rarity: "Ultimate",
+        value: "85k",
+        cashValue: { kr: "30,000", us: "21" }
+    },
+
+    {
+        name: "Upgraded Titan Cinemaguy",
+        rarity: "Godly",
+        value: "55k",
+        cashValue: { kr: "18,000", us: "12.5" }
+    },
+
+    {
+        name: "Titan Presentguy",
+        rarity: "Godly",
+        value: "20k",
+        cashValue: { kr: "7,000", us: "5.5" }
+    },
+
+    {
+        name: "Chief Clockguy",
+        rarity: "Mythic",
+        value: "22k",
+        cashValue: { kr: "7,500", us: "6" }
+    },
+
+    {
+        name: "Knife Titan Speakerguy",
+        rarity: "Mythic",
+        value: "100k",
+        cashValue: { kr: "32,500", us: "22.5" }
+    },
+
+    {
+        name: "Titan Cinemaguy",
+        rarity: "Mythic",
+        value: "7k",
+        cashValue: { kr: "2,500", us: "1.8" }
+    },
+
+    {
+        name: "Upgraded Titan Cameraguy",
+        rarity: "Mythic",
+        value: "7.5k",
+        cashValue: { kr: "3,000", us: "2" }
+    },
+    {
+        name: "Upgraded Titan Speakerguy",
+        rarity: "Mythic",
+        value: "7k",
+        cashValue: { kr: "2,500", us: "1.8" }
+    },
+    {
+        name: "Glitch Cameraguy",
+        rarity: "Mythic",
+        value: "7.5k",
+        cashValue: { kr: "3,000", us: "2" }
+    },
+    {
+        name: "Clover Titan Cameray",
+        rarity: "Mythic",
+        value: "8k",
+        cashValue: { kr: "3,500", us: "2.3" }
+    },
+
+    {
+        name: "Engineer Cameraguy",
+        rarity: "Exclusive (Limited)",
+        value: "25k",
+        cashValue: { kr: "10,000", us: "7" }
+    },
+
+    ]
+
+
+/* =========================
+   CODE LIST
+========================= */
+
+const codes = [
+    {
+        code: "Release",
+        reward: "450 Coins"
+    }
+];
+
+
+/* =========================
+   SIGN LIST
+========================= */
+
+const signs = [
+    { name: "ksjsk75", multiplier: "X1.3" },
+    { name: "youwan34", multiplier: "X1.4" },
+    { name: "DonUseUrRealName_404", multiplier: "X1.6" },
+    { name: "RTW1972", multiplier: "X1.6" },
+    { name: "QPALDJW_TY", multiplier: "X1.5" },
+    { name: "siyul_lee1", multiplier: "X1.2" },
+    { name: "ventmanso", multiplier: "X1.2" },
+    { name: "Tradefriend2", multiplier: "X1.3" },
+    { name: "Fn2d6", multiplier: "X1.2" },
+    { name: "denapory", multiplier: "X1.2" },
+    { name: "kaandiebiriyokartik", multiplier: "X1.3" },
+    { name: "1wimmon_2", multiplier: "X1.2" },
+    { name: "zzzzzzzzz_119", multiplier: "X1.5" },
+    { name: "NOOB2830009", multiplier: "X1.5" },
+    { name: "zxcvbnm_xox", multiplier: "X1.8" },
+    { name: "duelsnxh", multiplier: "X2" },
+    { name: "Dev_Bacone", multiplier: "X3" }
+];
+
+
+/* =========================
+   DISPLAY ITEMS
+========================= */
+
+function displayItems(list) {
+
+    const container = document.getElementById("items");
+    container.innerHTML = "";
+
+    if (list.length === 0) {
+        const empty = document.createElement("p");
+        empty.className = "no-codes";
+        empty.textContent = "No items found.";
+
+        container.appendChild(empty);
+        return;
+    }
+
+    list.forEach(item => {
+
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const name = document.createElement("div");
+        name.className = "item-name";
+        name.textContent = item.name;
+
+        const rarity = document.createElement("div");
+        rarity.className = "rarity";
+        rarity.textContent = item.rarity;
+
+        const value = document.createElement("div");
+        value.className = "value";
+
+        const label = document.createElement("span");
+        label.className = "value-label";
+        label.textContent = "VALUE";
+
+        value.append(
+            label,
+            document.createTextNode(" " + item.value)
+        );
+
+        const cash = document.createElement("div");
+        cash.className = "cash-value";
+
+        const cashLabel = document.createElement("span");
+        cashLabel.className = "cash-label";
+        cashLabel.textContent = "Cash Value:";
+
+        const cashAmount = item.cashValue?.us
+            ? "~$" + item.cashValue.us
+            : "Not set";
+
+        cash.append(
+            cashLabel,
+            document.createTextNode(" " + cashAmount)
+        );
+
+        card.append(name, rarity, value, cash);
+        container.appendChild(card);
+    });
+}
+
+
+/* =========================
+   SEARCH ITEMS
+========================= */
+
+function searchItems() {
+
+    const query = document
+        .getElementById("search")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const filtered = items.filter(item =>
+        item.name.toLowerCase().includes(query) ||
+        item.rarity.toLowerCase().includes(query)
+    );
+
+    displayItems(filtered);
+}
+
+
+/* =========================
+   CODE LIST OPEN / CLOSE
+========================= */
+
+function toggleCodeList(forceOpen) {
+
+    const modal = document.getElementById("codeModal");
+
+    const shouldOpen = typeof forceOpen === "boolean"
+        ? forceOpen
+        : modal.style.display !== "flex";
+
+    modal.style.display = shouldOpen ? "flex" : "none";
+}
+
+
+/* =========================
+   SIGN LIST OPEN / CLOSE
+========================= */
+
+function toggleSignList(forceOpen) {
+
+    const modal = document.getElementById("signModal");
+
+    const shouldOpen = typeof forceOpen === "boolean"
+        ? forceOpen
+        : modal.style.display !== "flex";
+
+    modal.style.display = shouldOpen ? "flex" : "none";
+}
+
+
+/* =========================
+   DISPLAY CODES
+========================= */
+
+function displayCodes() {
+
+    const container = document.getElementById("codeItems");
+    container.innerHTML = "";
+
+    if (codes.length === 0) {
+
+        const empty = document.createElement("p");
+        empty.className = "no-codes";
+        empty.textContent = "No codes available.";
+
+        container.appendChild(empty);
+        return;
+    }
+
+    codes.forEach(item => {
+
+        const row = document.createElement("div");
+        row.className = "code-item";
+
+        const info = document.createElement("div");
+
+        const name = document.createElement("h3");
+        name.textContent = item.code;
+
+        const reward = document.createElement("p");
+        reward.textContent = item.reward;
+
+        const button = document.createElement("button");
+        button.className = "copy-btn";
+        button.textContent = "COPY";
+        button.type = "button";
+
+        button.addEventListener("click", () => {
+            copyCode(item.code, button);
+        });
+
+        info.append(name, reward);
+        row.append(info, button);
+
+        container.appendChild(row);
+    });
+}
+
+
+/* =========================
+   DISPLAY SIGNS
+========================= */
+
+function displaySigns() {
+
+    const container = document.getElementById("signItems");
+    container.innerHTML = "";
+
+    if (signs.length === 0) {
+
+        const empty = document.createElement("p");
+        empty.className = "no-codes";
+        empty.textContent = "No signatures available.";
+
+        container.appendChild(empty);
+        return;
+    }
+
+    signs.forEach(sign => {
+
+        const row = document.createElement("div");
+        row.className = "code-item";
+
+        const info = document.createElement("div");
+
+        const name = document.createElement("h3");
+        name.textContent = sign.name;
+
+        const description = document.createElement("p");
+        description.textContent = "Signature Multiplier";
+
+        const badge = document.createElement("span");
+        badge.className = "sign-badge";
+        badge.textContent = "SIGNED";
+
+        info.append(name, description, badge);
+
+        const multiplier = document.createElement("div");
+        multiplier.className = "sign-multiplier";
+        multiplier.textContent = sign.multiplier;
+
+        row.append(info, multiplier);
+        container.appendChild(row);
+    });
+}
+
+
+/* =========================
+   COPY CODE
+========================= */
+
+async function copyCode(code, button) {
+
+    try {
+
+        if (navigator.clipboard && window.isSecureContext) {
+
+            await navigator.clipboard.writeText(code);
+
+        } else {
+
+            const input = document.createElement("textarea");
+
+            input.value = code;
+            input.style.position = "fixed";
+            input.style.left = "-9999px";
+
+            document.body.appendChild(input);
+            input.focus();
+            input.select();
+
+            const success = document.execCommand("copy");
+            input.remove();
+
+            if (!success) {
+                throw new Error("Copy failed");
+            }
+        }
+
+        button.textContent = "COPIED!";
+        button.classList.add("copied");
+
+        setTimeout(() => {
+            button.textContent = "COPY";
+            button.classList.remove("copied");
+        }, 1500);
+
+    } catch (error) {
+
+        window.prompt("Copy this code:", code);
+    }
+}
+
+
+/* =========================
+   OUTSIDE CLICK & ESC
+========================= */
+
+["codeModal", "signModal"].forEach(id => {
+
+    const modal = document.getElementById(id);
+
+    modal.addEventListener("click", event => {
+
+        if (event.target === event.currentTarget) {
+            modal.style.display = "none";
+        }
+
+    });
+});
+
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        toggleCodeList(false);
+        toggleSignList(false);
+    }
+
+});
+
+
+/* =========================
+   INITIALIZE
+========================= */
+
+displayItems(items);
+displayCodes();
+displaySigns();
+
+</script>
+
+</body>
+</html>
+```
